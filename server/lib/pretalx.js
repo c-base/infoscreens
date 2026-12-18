@@ -1,6 +1,8 @@
 // Helpers for reading the frab-compatible schedule export of a pretalx event
 // (https://<host>/<event>/schedule/export/schedule.json)
 
+const { upcoming } = require('./schedule');
+
 // Durations are given as "HH:MM", or "D:HH:MM" for very long sessions
 function parseDuration(duration) {
   const parts = `${duration || ''}`.split(':').map(val => parseInt(val, 10));
@@ -56,20 +58,8 @@ function flattenTalks(schedule) {
   return talks;
 }
 
-// The talks that are running right now or still ahead of us, soonest first
 function upcomingTalks(schedule, now, limit) {
-  const talks = flattenTalks(schedule)
-    .filter(talk => new Date(talk.end) > now);
-  talks.sort((a, b) => {
-    if (a.start < b.start) {
-      return -1;
-    }
-    if (a.start > b.start) {
-      return 1;
-    }
-    return a.room.localeCompare(b.room);
-  });
-  return talks.slice(0, limit);
+  return upcoming(flattenTalks(schedule), now, limit);
 }
 
 module.exports = {

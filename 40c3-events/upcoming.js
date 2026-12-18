@@ -12,8 +12,15 @@ function getLimit() {
   return parseInt(match[1], 10) || defaultLimit;
 }
 
+function getSource() {
+  const match = window.location.search.match(/[?&]source=(\w+)/);
+  return match ? match[1] : '';
+}
+
 function getEvents(limit) {
-  return fetch(`../40c3/upcoming?limit=${limit}`)
+  const source = getSource();
+  const query = source ? `&source=${source}` : '';
+  return fetch(`../40c3/upcoming?limit=${limit}${query}`)
     .then((res) => {
       if (res.status !== 200) {
         throw new Error(`Fetching upcoming events failed with ${res.status}`);
