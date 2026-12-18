@@ -7,6 +7,7 @@ const path = require('path');
 
 const routePictures = require('./route/pictures');
 const route35c3 = require('./route/35c3');
+const route40c3 = require('./route/40c3');
 const routeCalendar = require('./route/calendar');
 const routeCBeamRPC = require('./route/cbeamRpc');
 const routeMatelight = require('./route/matelight');
@@ -15,6 +16,7 @@ const app = new Koa();
 const router = new Router();
 
 route35c3(router);
+route40c3(router);
 routePictures(router);
 routeCalendar(router);
 routeCBeamRPC(router);

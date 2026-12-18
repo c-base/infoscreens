@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>40c3 upcoming events</title>
+    <script src="../vendor/webcomponentsjs/webcomponents-lite.js"></script>
+    <script src="../vendor/webcomponentsjs/custom-elements-es5-adapter.js"></script>
+    <script src="../lib/40c3-upcoming.js"></script>
+    <link rel="stylesheet" href="../theme/c-base.css">
+    <style>
+      #events {
+        height: 88vh;
+        padding-top: 2vh;
+        margin-left: 3vw;
+        margin-right: 3vw;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+      #events .event {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2vh;
+        text-shadow: #000000 1px 0 10px;
+      }
+      #events .status {
+        flex: 0 0 31vmin;
+        box-sizing: border-box;
+        margin-top: 0.5vmin;
+        padding: 1vmin 1vw;
+        font-size: 3.5vmin;
+        text-align: right;
+        text-transform: lowercase;
+        white-space: nowrap;
+      }
+      #events .event.soon .status,
+      #events .event.ongoing .status {
+        background-color: hsl(35, 98%, 46%);
+        color: #000;
+        text-align: center;
+        text-shadow: none;
+      }
+      #events .event.ongoing .status {
+        background-color: #73d216;
+      }
+      #events .time {
+        flex: 0 0 auto;
+        padding-left: 2vw;
+        padding-right: 2vw;
+        font-size: 5.5vmin;
+      }
+      #events .details {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      #events .title,
+      #events .meta {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #events .title {
+        font-size: 5.5vmin;
+        font-weight: bold;
+        color: hsl(35, 98%, 36%);
+      }
+      #events .meta {
+        min-height: 4.5vmin;
+        font-size: 3.5vmin;
+      }
+      #events .room {
+        flex: 0 0 auto;
+        max-width: 20vw;
+        padding-left: 2vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: 'ceva', sans-serif;
+        font-size: 4vmin;
+        line-height: 7.5vmin;
+      }
+      #events .event.today,
+      #events .event.soon,
+      #events .event.ongoing {
+        color: #fff;
+      }
+      #events .event.today .title,
+      #events .event.soon .title,
+      #events .event.ongoing .title {
+        color: hsl(35, 98%, 46%);
+      }
+      #events .message {
+        margin-top: 36vh;
+        font-size: 6vmin;
+        text-align: center;
+        color: #fff;
+      }
+      cbase-time, h1 {
+        font-family: 'ceva', sans-serif;
+        font-weight: normal;
+        font-size: 6vmin;
+        line-height: 10vh;
+        color: #fff;
+        margin: 0px;
+        padding: 0px;
+      }
+      #screen-title {
+        text-align: left;
+        position: absolute;
+        left: 0px;
+        bottom: 0px;
+        margin-left: 3vw;
+      }
+      #current-time {
+        position: absolute;
+        right: 0px;
+        bottom: 0px;
+        text-align: right;
+        margin-right: 3vw;
+      }
+      @media (orientation: portrait) {
+        #events .room {
+          display: none;
+        }
+      }
+      @media (max-width: 1140px) {
+        #events .room {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="station">
+    <h1 id="screen-title">c-base @ 40C3: up next</h1>
+    <div id="events">
+    </div>
+    <cbase-time id="current-time" interval="1" format="HH:MM"></cbase-time>
+  </body>
+</html>
