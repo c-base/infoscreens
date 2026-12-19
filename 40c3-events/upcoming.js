@@ -75,7 +75,9 @@ function renderEvent(event, now) {
   const details = element('div', 'details');
   details.appendChild(element('div', 'title', event.title));
   const meta = [event.speakers.join(', '), event.track].filter(val => !!val);
-  details.appendChild(element('div', 'meta', meta.join(' · ')));
+  if (meta.length) {
+    details.appendChild(element('div', 'meta', meta.join(' · ')));
+  }
   row.appendChild(details);
 
   row.appendChild(element('div', 'room', event.room));
@@ -87,6 +89,13 @@ function renderMessage(container, message) {
     container.removeChild(container.firstChild);
   }
   container.appendChild(element('p', 'message', message));
+}
+
+// Wrapped titles make rows taller, so drop the last rows that no longer fit
+function fitRows(container) {
+  while (container.children.length > 1 && container.scrollHeight > container.clientHeight) {
+    container.removeChild(container.lastChild);
+  }
 }
 
 let loaded = false;
@@ -108,6 +117,7 @@ function render() {
       result.events.forEach((event) => {
         container.appendChild(renderEvent(event, now));
       });
+      fitRows(container);
     })
     .catch(() => {
       if (loaded) {

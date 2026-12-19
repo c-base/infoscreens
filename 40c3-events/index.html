@@ -52,19 +52,22 @@
         flex: 1 1 auto;
         min-width: 0;
       }
-      #events .title,
+      #events .title {
+        /* Wrap onto three lines at most, cut off with an ellipsis after that */
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        font-size: 5vmin;
+        font-weight: bold;
+        line-height: 1.15;
+        color: hsl(35, 98%, 36%);
+      }
       #events .meta {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-      }
-      #events .title {
-        font-size: 5.5vmin;
-        font-weight: bold;
-        color: hsl(35, 98%, 36%);
-      }
-      #events .meta {
-        min-height: 4.5vmin;
         font-size: 3.5vmin;
       }
       #events .room {
