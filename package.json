@@ -5,10 +5,10 @@
   "main": "index.js",
   "scripts": {
     "build": "webpack",
-    "lint": "eslint index.js lib/*.js elements/*.js infodisplay/*.js events/*.js",
+    "lint": "eslint index.js lib/*.js elements/*.js infodisplay/*.js events/*.js 40c3-events/*.js server/route/40c3.js server/lib/*.js test/*.js",
     "dev": "webpack-dev-server",
     "start": "node server",
-    "test": "npm run lint"
+    "test": "npm run lint && node test/pretalx.js && node test/fahrplan.js"
   },
   "author": "Henri Bergius <henri.bergius@iki.fi>",
   "license": "MIT",

@@ -52,6 +52,7 @@ There are also screens available from c-beam:
 ### Other screens
 
 * [upcoming events](http://c-flo.cbrp3.c-base.org/events/)
+* [40c3: what's up next](http://c-flo.cbrp3.c-base.org/40c3-events/) -- the next sessions from [ctalx](https://ctalx.c-base.org/40c3/) and the [congress Fahrplan](https://fahrplan.events.ccc.de/congress/2026/fahrplan/), soonest first; append `?limit=4` to change how many are shown (default 6) and `?source=ctalx` or `?source=fahrplan` to show only one of them
 * [bar historical data](http://c-flo.cbrp3.c-base.org/bar-history/)
 * [bar status](http://c-flo.cbrp3.c-base.org/bar-status/)
 * [internet traffic](http://c-flo.cbrp3.c-base.org/internet/)
